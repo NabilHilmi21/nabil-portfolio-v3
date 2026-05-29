@@ -1,0 +1,15 @@
+export const routes = {
+    home: "/",
+    hero: "/#hero",
+    work: "/work",
+    featuredWork: "/#work",
+    about: "/#about",
+    expertise: "/#expertise",
+    contact: "/#contact",
+    musicArchivesAnalysis: "/work/music-archives",
+    riskProfilerAnalysis: "/work/risk-profiler",
+    frontendExperimentsAnalysis: "/work/frontend-experiments",
+    portfolioDesign: "/work/portofolio",
+    portfolioDesignLegacy: "/work/portfolio",
+    workRoadmapItem: (projectId: string) => `/work#work-roadmap-${projectId}`,
+}

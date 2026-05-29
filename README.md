@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nabil Portfolio V3
 
-## Getting Started
+A dark editorial portfolio for presenting frontend engineering, UI/UX design, selected work, and design analysis articles.
 
-First, run the development server:
+The site is designed as a structured personal archive: the homepage introduces the craft, the work page presents projects as an interactive roadmap, and each roadmap item can open a dedicated article-style analysis page.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Design Concept
+
+The portfolio is built around restraint, precision, and editorial rhythm.
+
+- Dark gallery-like background
+- White primary typography
+- Muted blue-gray supporting text
+- Thin borders instead of heavy containers
+- Large spacing for a calm premium feel
+- Serif display headings for editorial weight
+- Mono interface text for technical precision
+- Subtle hover states and controlled interactions
+
+The visual direction avoids loud decoration. It relies on hierarchy, spacing, typography, and quiet motion to feel polished.
+
+## Experience
+
+The homepage acts as the main introduction: hero, featured work, about, expertise, timeline, and contact.
+
+The work page turns projects into a roadmap. Each item has a clear stop, project summary, technology stack, and a link into a deeper analysis page.
+
+The analysis pages use a news-article style layout with breadcrumbs, back navigation, and an openable work index drawer.
+
+## Main Sections
+
+- Home
+- Featured Work
+- Work Roadmap
+- About
+- Technical Expertise
+- Development Timeline
+- Contact
+- Work Analysis Articles
+
+## Routes
+
+- `/`
+- `/work`
+- `/work/music-archives`
+- `/work/risk-profiler`
+- `/work/portofolio`
+- `/work/frontend-experiments`
+
+## Structure
+
+```txt
+app/          Route pages
+components/   UI and layout sections
+lib/          Content, route, animation, and project data
+public/       Static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The codebase is organized around small route wrappers, feature-specific components, and centralized data files.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Motion
+- Lucide React
+- shadcn-compatible UI setup
