@@ -124,11 +124,13 @@ export default function WorkAnalysisArticlePage({
                     </aside>
 
                     <main className="space-y-14">
-                        <blockquote className="border-l px-6 py-2">
-                            <p className="font-heading text-3xl leading-tight tracking-tight sm:text-4xl">
-                                {article.pullQuote}
-                            </p>
-                        </blockquote>
+                        {/*
+                            <blockquote className="border-l px-6 py-2">
+                                <p className="font-heading text-3xl leading-tight tracking-tight sm:text-4xl">
+                                    {article.pullQuote}
+                                </p>
+                            </blockquote>
+                        */}
 
                         {article.sections.map((section) => (
                             <section key={section.title} className="border-b pb-12">
