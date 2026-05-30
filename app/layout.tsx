@@ -36,6 +36,7 @@ export default function RootLayout({
         geistMono.variable
       )}
     >
+      <meta name="google-site-verification" content="vxeV7NZ5BZ5IvYPtP0nf1Lb4gK30v2THmULiYRMO6Sw" />
       <body className="min-h-full flex flex-col">
         <CursorGlow />
         {children}
