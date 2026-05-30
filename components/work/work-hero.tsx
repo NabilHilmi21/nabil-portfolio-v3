@@ -22,7 +22,7 @@ export default function WorkHero({ capabilities }: WorkHeroProps) {
                     transition={{ duration: 0.9, ease }}
                     className="text-xs tracking-[0.25em] text-muted-foreground sm:text-sm"
                 >
-                    WORK ROADMAP
+                    WORK INDEX
                 </motion.p>
 
                 <div className="max-w-4xl space-y-6">
@@ -32,7 +32,7 @@ export default function WorkHero({ capabilities }: WorkHeroProps) {
                         className="font-heading text-5xl tracking-tight sm:text-6xl lg:text-7xl"
                     >
                         A mapped archive of{" "}
-                        <span className="italic">selected builds.</span>
+                        <span className="italic">my builds</span>
                     </motion.h1>
 
                     <motion.p

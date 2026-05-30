@@ -1,70 +1,29 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import Link from "next/link"
 
-import ActiveProjectPanel from "./active-project-panel"
 import PageBreadcrumbs from "@/components/navigation/page-breadcrumbs"
-import RoadmapTimeline from "./roadmap-timeline"
 import WorkHero from "./work-hero"
 import WorkNextDirection from "./work-next-direction"
 import { routes } from "@/lib/routes"
-import { workCapabilities, workProjects } from "../../lib/work-data"
+import { type WorkProject, workCapabilities, workProjects } from "../../lib/work-data"
+
+const statusLabels: Record<WorkProject["status"], string> = {
+    "on going": "In Progress",
+    completed: "Completed",
+    "on hold": "On Hold",
+}
+
+const projectHrefs: Record<string, string> = {
+    "01": routes.musicArchivesAnalysis,
+    "02": routes.riskProfilerAnalysis,
+    "03": routes.portfolioDesign,
+    "04": routes.frontendExperimentsAnalysis,
+}
 
 export default function WorkRoadmapPage() {
-    const [activeProjectId, setActiveProjectId] = useState(workProjects[0].id)
-    const autoScrollUntilRef = useRef(0)
-
-    const activateProject = useCallback((projectId: string) => {
-        if (Date.now() < autoScrollUntilRef.current) {
-            return
-        }
-
-        setActiveProjectId(projectId)
-    }, [])
-
-    const scrollToProject = useCallback((projectId: string) => {
-        window.requestAnimationFrame(() => {
-            autoScrollUntilRef.current = Date.now() + 900
-            setActiveProjectId(projectId)
-
-            document
-                .getElementById(`work-roadmap-${projectId}`)
-                ?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "center",
-                })
-        })
-    }, [])
-
-    useEffect(() => {
-        const projectId = window.location.hash.replace("#work-roadmap-", "")
-
-        if (!workProjects.some((project) => project.id === projectId)) {
-            return
-        }
-
-        window.requestAnimationFrame(() => {
-            autoScrollUntilRef.current = Date.now() + 900
-            setActiveProjectId(projectId)
-
-            document
-                .getElementById(`work-roadmap-${projectId}`)
-                ?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "center",
-                })
-        })
-    }, [])
-
-    const selectedProject = useMemo(
-        () =>
-            workProjects.find((project) => project.id === activeProjectId) ??
-            workProjects[0],
-        [activeProjectId]
-    )
-
     return (
-        <main className="space-y-24 pt-28">
+        <main className="space-y-20 pt-28">
             <PageBreadcrumbs
                 backHref={routes.featuredWork}
                 backLabel="Back to home"
@@ -76,20 +35,53 @@ export default function WorkRoadmapPage() {
 
             <WorkHero capabilities={workCapabilities} />
 
-            <section className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
-                <ActiveProjectPanel
-                    activeProjectId={activeProjectId}
-                    onSelectProject={scrollToProject}
-                    projects={workProjects}
-                    selectedProject={selectedProject}
-                />
+            <section className="divide-y border-y">
+                {workProjects.map((project) => {
+                    const content = (
+                        <article
+                            id={`work-roadmap-${project.id}`}
+                            className="grid gap-4 py-6 transition-colors hover:bg-muted/25 sm:grid-cols-[0.35fr_0.65fr] sm:px-4"
+                        >
+                            <div className="space-y-3">
+                                <h2 className="font-heading text-2xl tracking-tight sm:text-3xl">
+                                    {project.title}
+                                </h2>
+                                <span className="inline-flex border px-2.5 py-1 text-[10px] uppercase tracking-widest text-muted-foreground">
+                                    {statusLabels[project.status]}
+                                </span>
+                            </div>
 
-                <RoadmapTimeline
-                    activeProjectId={activeProjectId}
-                    onActivateProject={activateProject}
-                    onSelectProject={scrollToProject}
-                    projects={workProjects}
-                />
+                            <div className="space-y-4">
+                                <p className="text-sm leading-7 text-muted-foreground">
+                                    {project.description}
+                                </p>
+
+                                <div className="flex flex-wrap gap-2">
+                                    {project.stack.map((tech) => (
+                                        <span
+                                            key={tech}
+                                            className="border px-2.5 py-1.5 text-[10px] uppercase tracking-widest text-muted-foreground"
+                                        >
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </article>
+                    )
+
+                    const href = projectHrefs[project.id]
+
+                    if (!href) {
+                        return <div key={project.id}>{content}</div>
+                    }
+
+                    return (
+                        <Link key={project.id} href={href} className="block">
+                            {content}
+                        </Link>
+                    )
+                })}
             </section>
 
             <WorkNextDirection />

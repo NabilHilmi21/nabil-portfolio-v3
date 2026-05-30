@@ -6,9 +6,22 @@ import { usePathname } from "next/navigation"
 import { ArrowUpRight, PanelLeftOpen, X } from "lucide-react"
 
 import { routes } from "@/lib/routes"
-import { workProjects } from "@/lib/work-data"
+import { type WorkProject, workProjects } from "@/lib/work-data"
 import Footer from "./footer"
 import Navbar from "./navbar"
+
+const articleHrefs: Record<string, string> = {
+    "01": routes.musicArchivesAnalysis,
+    "02": routes.riskProfilerAnalysis,
+    "03": routes.portfolioDesign,
+    "04": routes.frontendExperimentsAnalysis,
+}
+
+const statusLabels: Record<WorkProject["status"], string> = {
+    "on going": "In Progress",
+    completed: "Completed",
+    "on hold": "On Hold",
+}
 
 type ArticleAnalysisShellProps = {
     children: ReactNode
@@ -143,7 +156,7 @@ type WorkIndexLinkProps = {
 }
 
 function WorkIndexLink({ onNavigate, pathname, project }: WorkIndexLinkProps) {
-    const href = project.detailHref ?? routes.workRoadmapItem(project.id)
+    const href = articleHrefs[project.id] ?? routes.workRoadmapItem(project.id)
     const isActive = pathname === href
 
     return (
@@ -178,7 +191,7 @@ function WorkIndexLink({ onNavigate, pathname, project }: WorkIndexLinkProps) {
                     isActive ? "text-primary-foreground/70" : "text-muted-foreground"
                 }`}
             >
-                {project.detailLabel ?? project.status}
+                {statusLabels[project.status]}
             </span>
         </Link>
     )

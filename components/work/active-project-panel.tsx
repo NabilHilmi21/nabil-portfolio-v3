@@ -16,8 +16,6 @@ export default function ActiveProjectPanel({
     selectedProject,
     onSelectProject,
 }: ActiveProjectPanelProps) {
-    const SelectedIcon = selectedProject.icon
-
     return (
         <motion.aside
             initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
@@ -31,18 +29,20 @@ export default function ActiveProjectPanel({
                     <span className="text-xs tracking-[0.25em] text-muted-foreground">
                         ACTIVE STOP
                     </span>
-                    <SelectedIcon className="size-5 text-muted-foreground" />
+                    <span className="text-xs tracking-[0.25em] text-muted-foreground">
+                        {selectedProject.status}
+                    </span>
                 </div>
 
                 <div className="mt-10 space-y-4">
                     <p className="text-xs tracking-[0.25em] text-muted-foreground">
-                        {selectedProject.year} / {selectedProject.status}
+                        {selectedProject.status}
                     </p>
                     <h2 className="font-heading text-4xl tracking-tight">
                         {selectedProject.title}
                     </h2>
                     <p className="text-sm leading-7 text-muted-foreground">
-                        {selectedProject.outcome}
+                        {selectedProject.description}
                     </p>
                 </div>
 
